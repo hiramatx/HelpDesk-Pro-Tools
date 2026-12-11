@@ -366,7 +366,14 @@ public partial class MainViewModel : ViewModelBase
 
     private async Task RunScript(ScriptItemViewModel script)
     {
-        if (!System.IO.File.Exists(script.Path))
+        // A URL that isn't a .ps1 (a web page, a KB article...) just opens in the browser.
+        if (script.IsUrl && !RemoteScript.IsPowerShellScript(script.Path))
+        {
+            await LaunchLocal(() => ProcessLauncher.Launch(script.Path));
+            return;
+        }
+
+        if (!script.IsUrl && !System.IO.File.Exists(script.Path))
         {
             await _dialogs.ShowErrorAsync("Script not found", script.Path);
             return;
@@ -379,6 +386,20 @@ public partial class MainViewModel : ViewModelBase
             args = args.Replace("{PC}", pc, StringComparison.OrdinalIgnoreCase);
         }
 
-        await LaunchLocal(() => ProcessLauncher.LaunchScript(script.Path, args));
+        var path = script.Path;
+        if (script.IsUrl)
+        {
+            try
+            {
+                path = await RemoteScript.DownloadAsync(script.Path);
+            }
+            catch (Exception ex)
+            {
+                await _dialogs.ShowErrorAsync("Could not download script", $"{script.Path}\n\n{ex.Message}");
+                return;
+            }
+        }
+
+        await LaunchLocal(() => ProcessLauncher.LaunchScript(path, args));
     }
 }

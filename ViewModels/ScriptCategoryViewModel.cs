@@ -5,6 +5,7 @@ using System.IO;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.Input;
 using HelpDesk_Pro_Tools.Models;
+using HelpDesk_Pro_Tools.Services;
 
 namespace HelpDesk_Pro_Tools.ViewModels;
 
@@ -38,7 +39,8 @@ public class ScriptItemViewModel : ViewModelBase
     public string Path { get; }
     public string? Arguments { get; }
     public string ToolTip { get; }
-    public bool Exists => File.Exists(Path);
+    public bool IsUrl => RemoteScript.IsUrl(Path);
+    public bool Exists => IsUrl || File.Exists(Path);
 
     public IAsyncRelayCommand RunCommand { get; }
 }

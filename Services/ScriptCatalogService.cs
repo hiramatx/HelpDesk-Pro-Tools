@@ -29,11 +29,11 @@ public class ScriptCatalogService
                     .Where(e => e is not null && !string.IsNullOrWhiteSpace(e.Path))
                     .ToList();
 
-        // Relative script paths are relative to the exe's folder (where the Scripts folder lives).
+        // Relative script paths are relative to the exe's folder (where the Scripts folder lives); https:// URLs are kept as-is.
         foreach (var entry in data.Values.SelectMany(v => v))
         {
             entry.Path = entry.Path.Trim();
-            if (!Path.IsPathRooted(entry.Path))
+            if (!RemoteScript.IsUrl(entry.Path) && !Path.IsPathRooted(entry.Path))
                 entry.Path = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, entry.Path));
         }
 

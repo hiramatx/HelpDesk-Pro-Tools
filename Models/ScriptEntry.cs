@@ -5,7 +5,7 @@ public class ScriptEntry
 {
     public string Name { get; set; } = "";
 
-    /// <summary>Absolute path, or relative to the folder containing scripts.json.</summary>
+    /// <summary>Absolute, UNC or relative path (to the exe's folder), or an https:// URL.</summary>
     public string Path { get; set; } = "";
 
     /// <summary>Optional extra arguments. "{PC}" is replaced with the current remote PC name.</summary>

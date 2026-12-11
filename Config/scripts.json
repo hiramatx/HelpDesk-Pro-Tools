@@ -1,6 +1,7 @@
 // Script buttons for the Scripts card. One array per tab.
 //   name        - button text
-//   path        - .ps1 file; absolute, UNC, or relative to the folder containing HelpDeskProTools.exe
+//   path        - .ps1 file; absolute, UNC, or relative to the folder containing HelpDeskProTools.exe.
+//                 Or an https:// URL: a .ps1 URL is downloaded and run on each click; any other URL opens in the browser
 //   arguments   - optional; {PC} is replaced with the Remote PC name (and makes the PC name required)
 //   description - optional tooltip
 // Edit this file (Config\scripts.json next to HelpDeskProTools.exe) and press "Reload" in the app.

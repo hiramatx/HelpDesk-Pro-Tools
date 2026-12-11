@@ -118,6 +118,20 @@ Every value is optional; a missing file or value uses the built-in default. `dis
 
 A category name that isn't listed in `scriptTabs` in `site.json` becomes an extra tab at the end.
 
+`path` can also be an `https://` URL:
+
+```jsonc
+{
+  "name": "Fix Spooler",
+  "path": "https://raw.githubusercontent.com/you/scripts/main/Fix-Spooler.ps1",
+  "arguments": "-ComputerName {PC}"
+}
+```
+
+- A URL ending in `.ps1` is downloaded to `%TEMP%\HelpDeskProTools\Scripts` on every click and run like a local script, with the same `arguments` and `{PC}`. Use a link to the raw file (e.g. `raw.githubusercontent.com`), not to a web page that shows it.
+- Any other URL (a web page, a KB article) opens in the default browser.
+- Only `https://` is accepted. The script runs with `-ExecutionPolicy Bypass` as your admin account, so only point it at a source you control.
+
 ### software.json
 
 Each program is checked in this order, and the first source that finds a version wins:
